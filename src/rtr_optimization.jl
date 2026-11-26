@@ -90,7 +90,7 @@ end
     G = gradf(ΩV, V, Ωpar, G, Θ)
     iter = 1
     f_values[iter] = abs(f(Ωpar, temp_np[1:p, 1:p]) - fopt)/abs(fopt)
-    while iter < max_iter && f_values[iter] > 1e-14
+    while iter < max_iter && f_values[iter] > 1e-13
         iter += 1
         η, Hη = truncated_cg(V, Ω, Ωη, Ωpar, G, η, δ, Θ, temp_np, d, Hessf)
         V2 = retract!(copy(V + η))

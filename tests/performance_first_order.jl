@@ -2,12 +2,13 @@ using LinearAlgebra, Plots, LaTeXStrings, SparseArrays
 include("../src/Utils.jl")
 include("../src/first_order_optimization.jl")
 include("../src/conjugate_gradient_optimization.jl")
-#=
+
+BLAS.set_num_threads(64)
 N_problems = 10
-n = 10000
-r = 10
+n = 4000
+r = 20
 J = [zeros(r,r) -I(r); I(r) zeros(r,r)]
-sparse = true
+sparse = false
 ε = 1e-4
 max_iter = 5000
 
@@ -50,7 +51,7 @@ perf_St_cg = [0.0; cumsum(sort!(tSt_cg))]
 perf_g_cg = [0.0; cumsum(sort!(tg_cg))]
 perf_p = [0.0; cumsum(sort!(tp))]
 yaxis =  100 * LinRange(0, 1, N_problems + 1)
-=#
+
 Pperf = plot(legend_font_pointsize=10, framestyle =:box, fontfamily = "Computer Modern", legendfontfamily = "Computer Modern", titlefontfamily = "Computer Modern", guidefontfamily = "Computer Modern", tickfontfamily = "Computer Modern", legendfontsize = 12, titlefontsize = 12, guidefontsize = 14, tickfontsize = 12, labelfontsize = 14, legend = :bottomright)
 
 plot!(perf_f, yaxis, label = "RGD on " * L"\mathrm{GrOSp}(n,2r)", linewidth=2, linestyle = :solid)
@@ -64,9 +65,9 @@ xlims!(0, 3 * minimum([perf_f[end], perf_g[end], perf_f_cg[end], perf_St_cg[end]
 ylabel!("Fraction of problems solved (%)")
 if sparse
     title!(L"(n,2r) = (" * string(n) * ", " * string(2r) * ")" * " with sparse matrix " * L"\Omega")
-    savefig(Pperf, "./figures/first_order_performance_" * string(n) * "_" * string(2r) * "_sparse_" * string(N_problems) * ".svg")
+    savefig(Pperf, "./figures/first_order_performance_" * string(n) * "_" * string(2r) * "_sparse_" * string(N_problems) * "_" * string(nthreads) * ".svg")
 else
     title!(L"(n,2r) = (" * string(n) * ", " * string(2r) * ")" * " with dense matrix " * L"\Omega")
-    savefig(Pperf, "./figures/first_order_performance_" * string(n) * "_" * string(2r) * "_dense_" * string(N_problems) * ".svg")
+    savefig(Pperf, "./figures/first_order_performance_" * string(n) * "_" * string(2r) * "_dense_" * string(N_problems) * "_" * string(nthreads) * ".svg")
 end
 display(Pperf)

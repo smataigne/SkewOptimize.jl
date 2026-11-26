@@ -2,11 +2,13 @@ using LinearAlgebra, Plots, LaTeXStrings, SparseArrays, Arpack, IterativeSolvers
 include("../src/Utils.jl")
 include("../src/rtr_optimization.jl")
 
+nthreads = 64
+BLAS.set_num_threads(nthreads)
 N_problems = 10
-n = 2000
+n = 15000
 r = 20
 J = [zeros(r,r) -I(r); I(r) zeros(r,r)]
-sparse = false
+sparse = true
 tf = zeros(N_problems)
 tg = zeros(N_problems)
 tfbar = zeros(N_problems)
@@ -20,7 +22,6 @@ for ith_problem ∈ 1:N_problems
         Ω = randn(n, n)
     end
     Ω = (Ω - Ω') / 2
-    #global fopt = -sum(sort(abs.(eigvals(Ω)), rev = true)[1:2r])/2
     V₀ = Matrix(qr(randn(n, 2r)).Q)
     tf[ith_problem] = @elapsed riemannian_trust_region_grad(Ω, copy(V₀), f!, gradf!, Hessf!; ε = ε)
     tg[ith_problem] = @elapsed riemannian_trust_region_grad(Ω, copy(V₀), g!, gradg!, Hessg!; ε = ε)
@@ -50,9 +51,9 @@ ylabel!("Fraction of problems solved (%)")
 
 if sparse
     title!(L"(n,2r) = (" * string(n) * "," * string(2r) * ")" * " with sparse matrix " *  L"$\Omega$")
-    savefig(Pperf, "./figures/second_order_performance_" * string(n) * "_" * string(2r) * "_sparse_" * string(N_problems) * ".svg")
+    savefig(Pperf, "./figures/second_order_performance_" * string(n) * "_" * string(2r) * "_sparse_" * string(N_problems) *"_" * string(nthreads) * ".svg")
 else
     title!(L"(n,2r) = (" * string(n) * "," * string(2r) * ")" * " with dense matrix " *  L"$\Omega$")
-    savefig(Pperf, "./figures/second_order_performance_" * string(n) * "_" * string(2r) * "_dense_" * string(N_problems) * ".svg")
+    savefig(Pperf, "./figures/second_order_performance_" * string(n) * "_" * string(2r) * "_dense_" * string(N_problems)* "_" * string(nthreads) * ".svg")
 end
 display(Pperf)

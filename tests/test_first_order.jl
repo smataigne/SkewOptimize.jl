@@ -3,7 +3,8 @@ include("../src/Utils.jl")
 include("../src/first_order_optimization.jl")
 include("../src/conjugate_gradient_optimization.jl")
 
-n = 1000
+BLAS.set_num_threads(64)
+n = 10000
 r = 10
 J = [zeros(r,r) -I(r); I(r) zeros(r,r)]
 Ω = randn(n, n)
@@ -46,6 +47,7 @@ for k ∈ 1:2
     #ylabel!(L"\Vert \Omega V - V \Omega_\parallel \Vert_\mathrm{F} / \Vert \Omega \ \Vert_\mathrm{F}")
     ylabel!("Relative function value")
     ylims!(ylow, yhigh)
+    xlims!(0, min(3 * minimum([tf, tg, tf_cg, tSt_cg, tg_cg, tp]), maximum([tf, tg, tf_cg, tSt_cg, tg_cg, tp])))
     if k == 1
         title!(L"(n,2r) = (" * string(n) * "," * string(2r) * ")" * " with random initialization")
         savefig(Pt, "./figures/first_order_time_armijo_" * string(n) * "_" * string(2r) * "_random.svg")

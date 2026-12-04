@@ -51,7 +51,7 @@ ylabel!("Fraction of problems solved (%)")
 
 if sparse
     title!(L"(n,2r) = (" * string(n) * "," * string(2r) * ")" * " with sparse matrix " *  L"$\Omega$")
-    savefig(Pperf, "./figures/second_order_performance_" * string(n) * "_" * string(2r) * "_sparse_" * string(N_problems) *"_" * string(nthreads) * "_espsilon" * string(ε) * ".svg")
+    savefig(Pperf, "./figures/second_order_performance_" * string(n) * "_" * string(2r) * "_sparse_" * string(N_problems) *"_" * string(nthreads) * "_epsilon" * string(ε) * ".svg")
 else
     title!(L"(n,2r) = (" * string(n) * "," * string(2r) * ")" * " with dense matrix " *  L"$\Omega$")
     savefig(Pperf, "./figures/second_order_performance_" * string(n) * "_" * string(2r) * "_dense_" * string(N_problems)* "_" * string(nthreads) * "_epsilon" * string(ε) * ".svg")

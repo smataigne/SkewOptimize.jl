@@ -43,6 +43,9 @@ include("Utils.jl")
     end
     f_values .-= fopt
     f_values ./= fopt
+    if iter == max_iter
+        println("Warning: Maximum number of iterations reached in Riemannian gradient descent.")
+    end
     return V, abs.(f_values[1:iter])
 end
 
@@ -102,6 +105,9 @@ end
     end
     f_values .-= fopt
     f_values ./= fopt
+    if iter == max_iter
+        println("Warning: Maximum number of iterations reached in conjugate_gradients.")
+    end
     return V, abs.(f_values[1:iter])
 end
 
@@ -137,7 +143,7 @@ end
         normG = norm(G) 
     end
     if iter == max_iter
-        println("Warning: Maximum number of iterations reached in block_power_method.")
+        println("Warning: Maximum number of iterations reached in block power method.")
     end
     return V, abs.(f_values[1:iter])
 end

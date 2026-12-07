@@ -6,7 +6,7 @@ nthreads = 64
 BLAS.set_num_threads(nthreads)
 N_problems = 20
 n = 20000
-r = 10
+r = 100
 J = [zeros(r,r) -I(r); I(r) zeros(r,r)]
 sparse = true
 tf = zeros(N_problems)

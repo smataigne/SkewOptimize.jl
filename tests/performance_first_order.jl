@@ -1,15 +1,16 @@
 using LinearAlgebra, Plots, LaTeXStrings, SparseArrays
 include("../src/Utils.jl")
 include("../src/first_order_optimization.jl")
+nthreads=64
 
-BLAS.set_num_threads(64)
-N_problems = 10
+BLAS.set_num_threads(nthreads)
+N_problems = 20
 n = 10000
 r = 10
 J = [zeros(r,r) -I(r); I(r) zeros(r,r)]
 sparse = false
-ε = 1e-4
-max_iter = 1000
+ε = 1e-3
+max_iter = 3000
 
 tf = zeros(N_problems)
 tg = zeros(N_problems)

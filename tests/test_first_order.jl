@@ -6,7 +6,7 @@ BLAS.set_num_threads(64)
 n = 10000
 r = 10
 J = [zeros(r,r) -I(r); I(r) zeros(r,r)]
-sparse = true
+sparse = false
 if sparse
     Ω = sprandn(n, n, 10/n)
     Ω = (Ω - Ω') / 2
@@ -16,7 +16,7 @@ else
 end
 fopt = -sum(sort(abs.(eigvals(Hermitian(1im * Matrix(Ω)))), rev = true)[1:2r])/2
 ε = 1e-4
-max_iter = 2000; ylow= 1e-6; yhigh=1e0
+max_iter = 3000; ylow= 1e-6; yhigh=1e0
 V₀ = Matrix(qr(randn(n, 2r)).Q)
 tf = @elapsed Vf, f_values = armijo_rgd_optimize(Ω, V₀, f!, gradf!, retract!; max_iter=max_iter, ε=ε, fopt = fopt)
 tg = @elapsed Vg, g_values = armijo_rgd_optimize(Ω, V₀, g!, gradg!, retract!; max_iter=max_iter, ε=ε, fopt = fopt)

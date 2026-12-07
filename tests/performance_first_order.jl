@@ -8,9 +8,9 @@ N_problems = 20
 n = 10000
 r = 10
 J = [zeros(r,r) -I(r); I(r) zeros(r,r)]
-sparse = false
-ε = 1e-3
-max_iter = 3000
+sparse = true
+ε = 1e-4
+max_iter = 4000
 
 tf = zeros(N_problems)
 tg = zeros(N_problems)
